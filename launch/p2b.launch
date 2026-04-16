@@ -1,0 +1,18 @@
+<launch>
+
+  <!-- Turtlebot base -->
+  <include file="$(find turtlebot_bringup)/launch/minimal.launch" />
+
+  <!-- RGB camera -->
+  <include file="$(find usb_cam)/launch/usb_cam-test.launch" />
+
+  <!-- Depth camera -->
+  <include file="$(find astra_launch)/launch/astra.launch" />
+
+  <!-- Your ball follower node -->
+  <node pkg="p2_ashlyn"
+        type="ball_follower"
+        name="ball_follower"
+        output="screen" />
+
+</launch>
