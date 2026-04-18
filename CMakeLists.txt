@@ -1,5 +1,5 @@
-cmake_minimum_required(VERSION 3.0.2)
-project(p2_ashlyn)
+`cmake_minimum_required(VERSION 3.0.2)
+project(p2_ashlyn_bradley)
 
 ## Compile as C++11, supported in ROS Kinetic and newer
 # add_compile_options(-std=c++11)
@@ -223,3 +223,9 @@ target_link_libraries(ball_follower
   ${catkin_LIBRARIES}
   ${OpenCV_LIBRARIES}
 )
+
+add_executable(print_points src/print_points.cpp)
+target_link_libraries(print_points ${catkin_LIBRARIES})
+
+add_executable(send_goals src/send_goals.cpp)
+target_link_libraries(send_goals ${catkin_LIBRARIES})

@@ -1,0 +1,17 @@
+<launch>
+
+  <!-- Start TurtleBot base -->
+  <include file="$(find turtlebot_bringup)/launch/minimal.launch" />
+
+  <!-- Start AMCL localization using saved map -->
+  <include file="$(find turtlebot_navigation)/launch/amcl_demo.launch">
+    <arg name="map_file" value="$(env HOME)/Desktop/robotFolder/ba_map.yaml" />
+  </include>
+
+  <!-- Start goal sender -->
+  <node pkg="p1_ashlyn"
+        type="send_goals"
+        name="send_goals"
+        output="screen" />
+
+</launch>
